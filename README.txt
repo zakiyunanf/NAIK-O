@@ -24,3 +24,9 @@ Fitur:
 
 Teknologi:
 PHP Native + MySQL + HTML + CSS
+
+GOOGLE MAPS:
+- Aktifkan Distance Matrix API pada Google Cloud dan buat API key.
+- Tambahkan `SetEnv GOOGLE_MAPS_API_KEY "API_KEY_ANDA"` pada konfigurasi Apache, lalu restart Apache.
+- Alternatifnya, set environment variable GOOGLE_MAPS_API_KEY pada Windows sebelum membuka aplikasi.
+- Harga dihitung otomatis dari jarak: Rp5.000 + Rp3.000 per kilometer (dibulatkan ke atas).

@@ -75,7 +75,6 @@ function e($value) {
                 <label>Nama pelanggan<input type="text" name="nama_pelanggan" placeholder="Contoh: Andi" maxlength="100" required></label>
                 <label>Lokasi penjemputan<input type="text" name="jemput" placeholder="Contoh: Alun-Alun Kota" maxlength="255" required></label>
                 <label>Tujuan perjalanan<input type="text" name="tujuan" placeholder="Contoh: Terminal Kota" maxlength="255" required></label>
-                <label>Harga perjalanan<div class="price-input"><span>Rp</span><input type="number" name="harga" placeholder="15000" min="1" max="2147483647" required></div></label>
                 <button class="primary-button" type="submit">Tambah order <span>→</span></button>
             </form>
         </div>
@@ -88,7 +87,7 @@ function e($value) {
                 <article class="order-card" data-status="<?= e($order['status']) ?>">
                     <div class="order-main"><div class="customer-avatar"><?= e(strtoupper(substr($order['nama_pelanggan'], 0, 1))) ?></div><div><h3><?= e($order['nama_pelanggan']) ?></h3><span class="order-id">Order #<?= e($order['id']) ?></span></div></div>
                     <div class="route"><div><span class="route-dot pickup"></span><span><?= e($order['jemput']) ?></span></div><div class="route-line"></div><div><span class="route-dot destination"></span><span><?= e($order['tujuan']) ?></span></div></div>
-                    <a class="maps-distance" href="<?= e(google_maps_directions_url($order['jemput'], $order['tujuan'])) ?>" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">&#8599;</span> Lihat jarak di Google Maps</a>
+                    <div class="route-meta">Jarak perjalanan: <strong><?= e($order['jarak_km'] ?? 0) ?> km</strong></div>
                     <div class="order-footer"><strong>Rp <?= number_format($order['harga'], 0, ',', '.') ?></strong><?php if ($order['status'] === 'tersedia') { ?><form method="POST" action="terima_order.php"><input type="hidden" name="id" value="<?= e($order['id']) ?>"><button class="accept-button" type="submit">Terima order <span>→</span></button></form><?php } else { ?><span class="accepted-status">✓ Diterima</span><?php } ?></div>
                 </article>
             <?php } ?>

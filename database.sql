@@ -17,6 +17,7 @@ CREATE TABLE orderan (
     jemput VARCHAR(255),
     tujuan VARCHAR(255),
     harga INT,
+    jarak_km INT,
     status VARCHAR(30) DEFAULT 'tersedia'
 );
 
